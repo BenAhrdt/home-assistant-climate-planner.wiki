@@ -1,0 +1,142 @@
+# User Guide
+
+## The overview
+
+The Climate Planner panel has three areas:
+
+1. **Mode library**: the reusable modes available to all heating plans.
+2. **Heating plans**: the plans, their climate entities, assignments and
+   quick activation buttons.
+3. **Week view**: the detailed timeline for the heating plan selected with
+   **Open details**.
+
+Only **Open details** opens the week view. The rest of a heating-plan card is
+not a navigation target, so play/pause, duplicate, edit and delete buttons can
+be used without accidentally opening the details view.
+
+## Create a mode
+
+Choose **Add mode** and provide:
+
+- a name;
+- the target temperature;
+- an optional priority (higher numbers win conflicts);
+- an optional color; and
+- an optional Home Assistant icon.
+
+Modes are stored once in the central library. Editing a mode updates every
+assignment that references its stable mode ID.
+
+## Create a heating plan
+
+Choose **Add heating plan** and provide a name. Select one or more `climate`
+entities with the normal Home Assistant entity picker. The picker keeps the
+provider integration, area and device visible, which helps distinguish
+similarly named thermostats. Only selected entities are shown after saving.
+
+All selected entities receive the same target temperature when the plan
+activates a mode.
+
+## Assign modes
+
+Drag a mode from the library onto a heating-plan card, or use **Add mode** in
+the plan editor. A mode assignment can be enabled or paused independently in
+each heating plan. Pausing an assignment does not change the mode in the
+central library or in other plans.
+
+The play/pause control on an assignment controls whether that assignment is
+considered by normal schedule evaluation. A direct activation button can still
+activate a paused assignment manually.
+
+## Duplicate a heating plan
+
+Use the duplicate icon in the upper-right controls of a heating-plan card. A
+duplicate includes:
+
+- the selected climate entities;
+- all mode assignments;
+- weekday rules and phases; and
+- local phase temperature overrides.
+
+The duplicate receives new stable IDs, is named `<original> (Copy)` and starts
+paused. This prevents the copy from immediately controlling the same climate
+entities as the original.
+
+## Configure weekly phases
+
+Open **Details** for a plan. A phase is a mode start time on one weekday. The
+end of a phase is not stored separately: it is the start of the next phase,
+or 24:00 for the final phase of the day.
+
+### Move a transition
+
+The visible time handle at the boundary belongs to the mode below it. Dragging
+that handle changes the start time of the lower mode in 15-minute increments.
+The lower mode cannot be moved into the preceding mode or past the next mode;
+at least 15 minutes remain between adjacent starts.
+
+This is intentionally a start-time operation, not an independent end-time
+operation.
+
+### Move an entire phase
+
+Dragging the body of a phase moves its start while preserving its existing
+duration. The following boundary is moved with it when appropriate. Use the
+start handle when only the next transition should change.
+
+New phase entries use an eight-hour duration as a guideline. The final phase
+of a day extends to 24:00 in the preview.
+
+### Add and edit phases
+
+Click **Add phase** or drag a mode to a day and time. Before saving, each rule
+must have a weekday and a valid `HH:mm` time. A phase may override the mode's
+temperature locally; without an override it inherits the mode temperature.
+
+Clicking a phase opens its editor. The global mode remains unchanged when a
+local phase override is edited.
+
+### Duplicate a phase
+
+The duplicate icon on a phase creates a copy one hour before the selected
+phase, keeping its mode and local temperature. When that time crosses midnight,
+the copy is placed on the previous weekday. If the calculated start is already
+occupied, choose another time in the dialog. Duplicate start times are not
+allowed.
+
+You can also hold Alt/Option (or Ctrl/Cmd) while dragging a phase to copy it to
+another weekday or time.
+
+## Activate modes directly
+
+Each plan card lists its assigned modes. Clicking a mode activates it
+temporarily for the plan's climate entities. The manual selection has priority
+until the next scheduled change, when automatic evaluation resumes.
+
+The card shows the last mode successfully activated by Climate Planner, not
+merely the currently matching rule. This record is restored after an
+integration restart.
+
+## Read target and current temperatures
+
+For every selected climate entity, the card shows:
+
+- **Target ↗**: the last target requested by Climate Planner;
+- **Target ↘**: the target temperature reported by the climate entity; and
+- **Current**: the measured current temperature.
+
+If the reported target later differs from the last planner request, the last
+activated mode is marked **external**. The comparison respects the climate
+entity's target-temperature step. An old device report that was already
+present immediately after activation is not treated as an external change.
+
+The external marker is informational. Climate Planner does not continuously
+re-apply the target and does not implement a feedback controller.
+
+## Units and priorities
+
+Temperatures are stored internally in degrees Celsius. The panel displays and
+accepts the unit configured in Home Assistant, including Fahrenheit. Higher
+priority values win when multiple enabled assignments match at the same time.
+Equal priorities are resolved by the most recent matching activation and then
+by the stable configuration order.
