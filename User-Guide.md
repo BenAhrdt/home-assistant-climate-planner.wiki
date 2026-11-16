@@ -20,7 +20,8 @@ Choose **Add mode** and provide:
 
 - a name;
 - the target temperature;
-- an optional priority (higher numbers win conflicts);
+- an optional priority. Higher numbers win only when the modes are both
+  valid at the same time;
 - an optional color; and
 - an optional Home Assistant icon.
 
@@ -47,6 +48,38 @@ central library or in other plans.
 The play/pause control on an assignment controls whether that assignment is
 considered by normal schedule evaluation. A direct activation button can still
 activate a paused assignment manually.
+
+## Automatic rules and priorities
+
+An automatic rule enables or disables a mode assignment for a date or a
+recurring occasion. The assignment's daily phase time is an additional
+condition: the mode affects the temperature on that day only after the
+configured phase start has been reached. Use **00:00** when the mode should
+take effect immediately after **Auto on**.
+
+Priority is not an on switch and it does not replace a time. It only resolves
+an overlap between modes that are already valid. The mode with the higher
+number wins; if priorities are equal, the most recent matching phase wins.
+
+Example:
+
+- Normal mode: 21 °C, priority 0, daily phase at 06:00.
+- Birthday mode: 22 °C, priority 10, daily phase at 07:00.
+- Birthday rule: **Auto on** on the birthday and **Auto off** at 21:30.
+
+The normal mode remains at 21 °C until 07:00. From 07:00 until **Auto off**,
+the birthday mode wins with 22 °C. After **Auto off**, the normal mode takes
+over again. If the birthday mode should start immediately with Auto on, set
+its daily phase to 00:00.
+
+For an annual birthday, choose **Cyclic** and **Yearly**, enter the first
+occurrence as the start date, and leave the end date empty for an unlimited
+annual recurrence. Configure both **Auto on** and **Auto off** when the mode
+should apply only during a defined part of the day.
+
+The explicit **Apply matched** action is a manual operation. It applies the
+currently matching mode while ignoring enable switches; **Apply enabled
+matching** also requires the heating plan and assignment to be enabled.
 
 ## Duplicate a heating plan
 
