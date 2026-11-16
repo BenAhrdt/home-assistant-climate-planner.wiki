@@ -78,8 +78,9 @@ annual recurrence. Configure both **Auto on** and **Auto off** when the mode
 should apply only during a defined part of the day.
 
 The explicit **Apply matched** action is a manual operation. It applies the
-currently matching mode while ignoring enable switches; **Apply enabled
-matching** also requires the heating plan and assignment to be enabled.
+currently matching mode, including the daily phase-time condition, while
+ignoring enable switches; **Apply enabled matching** also requires the heating
+plan and assignment to be enabled.
 
 ## Duplicate a heating plan
 
