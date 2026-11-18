@@ -1,7 +1,7 @@
 # Calendar event filter and actions
 
 This blueprint is trigger-based. It watches one or more Home Assistant
-calendar entities, compares each event title with a configurable filter and
+calendar entities, compares each event title with one or more configurable filters and
 executes separate action sequences when the filter matches and when the
 matching period ends.
 
@@ -35,17 +35,19 @@ Use the import button below, then create an automation from the blueprint.
 
 ### 3. Configure the calendar and filter
 
-Select one or more calendar entities. Enter the text to search for and choose
-one of the two comparisons:
+Select one or more calendar entities. Add one or more filter texts and choose
+whether one or all of them must match. Then choose one of the two comparisons:
 
 | Setting | Purpose |
 | --- | --- |
-| Filter text | Text searched in the event title |
+| Filter texts | Texts searched in the event title; use **Add another filter text** for additional values |
+| Filter logic | **One text filter must match (OR)** or **All text filters must match (AND)** |
 | Contains | Matches titles such as `Familienurlaub` when the filter is `Urlaub` |
 | Exact | Matches only a title equal to the filter text |
 
-Matching is case-insensitive. Leave the filter text empty to match every
-calendar event.
+Matching is case-insensitive and applies to every entered filter text. Empty
+filter values are ignored. Leave all filter texts empty to match every calendar
+event.
 
 ### 4. Configure the “Matched” branch
 
@@ -71,13 +73,13 @@ the matched event and the action sequence that was selected.
 
 ## Blueprint import link
 
-[![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FBenAhrdt%2Fhome-assistant-climate-planner%2Fmain%2FBlueprint%2Fcalendar_event_filter.yaml%3Fversion%3D45d9814)
+[![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FBenAhrdt%2Fhome-assistant-climate-planner%2Fmain%2FBlueprint%2Fcalendar_event_filter.yaml%3Fversion%3D40ddcf1)
 
 Alternatively, open **Settings → Automations & scenes → Blueprints → Import
 blueprint** and enter:
 
 ```text
-https://raw.githubusercontent.com/BenAhrdt/home-assistant-climate-planner/main/Blueprint/calendar_event_filter.yaml?version=45d9814
+https://raw.githubusercontent.com/BenAhrdt/home-assistant-climate-planner/main/Blueprint/calendar_event_filter.yaml?version=40ddcf1
 ```
 
 The current title is **Kalenderereignis mit Textfilter** (“Calendar event with
