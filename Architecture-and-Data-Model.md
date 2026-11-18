@@ -45,6 +45,8 @@ Planner
         ├── id
         ├── mode_id
         ├── enabled
+        ├── continuous?
+        ├── auto_rules[]?
         └── weekday_rules
             └── weekday -> phases[]
                 ├── id
@@ -71,8 +73,13 @@ current day and the previous seven days. It selects matches in this order:
 3. stable configuration order as the deterministic tie-breaker.
 
 Only enabled heating plans and enabled mode assignments participate in normal
-selection. A manual selection is held in runtime memory until the next
-scheduled change and is not saved as a permanent plan edit.
+selection. A continuous assignment ignores its weekday phases and is valid all
+day while enabled. Automatic events change the assignment's enabled state.
+Manually enabling or pausing the assignment has the same effect as Auto on or
+Auto off and is applied immediately; the next automatic event may change it
+again. A direct mode activation is a separate temporary selection held in
+runtime memory until the next scheduled change and is not saved as a permanent
+plan edit.
 
 When a selected mode's activation signature changes, the runtime sends the
 target temperature once with `climate.set_temperature`. Multiple climate

@@ -96,8 +96,11 @@ switch off pauses automatic execution; the configured phases remain visible in
 the week view.
 
 Turning an assignment switch off removes that assignment from normal matching
-for this plan only. Other heating plans and the central mode library are not
-changed.
+for this plan only. Turning it on adds it immediately again. This manual
+switching has the same effect as the corresponding automatic **Auto off** or
+**Auto on** event. For a continuous assignment, the mode is then valid all day;
+otherwise its weekday phases still apply. A later automatic event can change the
+state again. Other heating plans and the central mode library are not changed.
 
 ## Automation patterns
 

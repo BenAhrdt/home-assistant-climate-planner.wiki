@@ -27,6 +27,8 @@ connection and the `climate.set_temperature` service.
 - **Mode assignment**: a mode enabled or paused within one heating plan.
 - **Phase**: a weekday-specific start time for an assigned mode. A phase has
   no independent end time; it ends when the next phase starts.
+- **Continuous assignment**: an assignment that ignores weekday phases and is
+  valid all day while enabled.
 
 ## Important behavior
 
@@ -36,6 +38,9 @@ connection and the `climate.set_temperature` service.
   the target reported by the climate device, and `Current` is the measured
   temperature.
 - A temporary manual mode selection lasts until the next scheduled change.
+- Manually enabling or pausing an assignment has the same effect as automatic
+  Auto-on or Auto-off evaluation; continuous assignments are valid all day
+  while enabled.
 - The integration never changes HVAC mode, HVAC action or device operating
   state, and it does not run a feedback-control loop.
 

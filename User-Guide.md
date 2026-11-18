@@ -49,6 +49,13 @@ The play/pause control on an assignment controls whether that assignment is
 considered by normal schedule evaluation. A direct activation button can still
 activate a paused assignment manually.
 
+When **Ignore weekdays and daily times for this mode assignment** is enabled,
+an enabled assignment is valid for the whole day and participates in priority
+selection regardless of its stored weekday phases. Manually turning the
+assignment on or off has the same immediate effect as **Auto on** or **Auto
+off**. A later automatic event can change the assignment state again. Without
+this option, the weekday phase remains an additional time condition.
+
 ## Automatic rules and priorities
 
 An automatic rule enables or disables a mode assignment for a date or a
@@ -76,6 +83,13 @@ For an annual birthday, choose **Cyclic** and **Yearly**, enter the first
 occurrence as the start date, and leave the end date empty for an unlimited
 annual recurrence. Configure both **Auto on** and **Auto off** when the mode
 should apply only during a defined part of the day.
+
+For a continuous assignment, enable the ignore-weekday-times option instead of
+using a weekday phase as the second boundary. The assignment then remains
+valid all day while enabled. The assignment switch is deliberately equivalent
+to an automatic state change: manually enabling it can temporarily override a
+current Auto-off state until the next automatic event, and manually disabling
+it immediately removes it from normal matching.
 
 The explicit **Apply matched** action is a manual operation. It applies the
 currently matching mode, including the daily phase-time condition, while
