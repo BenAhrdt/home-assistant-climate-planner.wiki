@@ -10,8 +10,10 @@ events. It does not create, edit or delete appointments.
 
 ## Requirements
 
-- A Home Assistant version that provides the current
-  `calendar.event_started` and `calendar.event_ended` triggers.
+- Home Assistant 2026.2 or later, providing the current
+  `calendar.event_started` and `calendar.event_ended` triggers. If the
+  purpose-specific triggers are still listed under **Settings → System →
+  Labs**, enable them there.
 - One or more calendar entities exposed as `calendar.*` in Home Assistant.
 - The calendar integration must provide the event title (`summary`), start and
   end values.
@@ -68,13 +70,13 @@ the matched event and the action sequence that was selected.
 
 ## Blueprint import link
 
-[![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FBenAhrdt%2Fhome-assistant-climate-planner%2Fmain%2FBlueprint%2Fcalendar_event_filter.yaml%3Fversion%3D00a08e0)
+[![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FBenAhrdt%2Fhome-assistant-climate-planner%2Fmain%2FBlueprint%2Fcalendar_event_filter.yaml%3Fversion%3D84b46d8)
 
 Alternatively, open **Settings → Automations & scenes → Blueprints → Import
 blueprint** and enter:
 
 ```text
-https://raw.githubusercontent.com/BenAhrdt/home-assistant-climate-planner/main/Blueprint/calendar_event_filter.yaml?version=00a08e0
+https://raw.githubusercontent.com/BenAhrdt/home-assistant-climate-planner/main/Blueprint/calendar_event_filter.yaml?version=84b46d8
 ```
 
 The current title is **Kalenderereignis mit Textfilter** (“Calendar event with
