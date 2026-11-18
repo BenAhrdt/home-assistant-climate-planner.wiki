@@ -14,9 +14,10 @@ connection and the `climate.set_temperature` service.
 1. Read [[Installation]] to install and configure the integration.
 2. Follow [[User Guide]] to create modes, heating plans and weekly phases.
 3. Use [[Automations and Entities]] for service calls, switches and buttons.
-4. Read [[Architecture and Data Model]] when you need the exact runtime and
+4. Use [[Calendar Event Blueprint]] for filtered calendar-event automations.
+5. Read [[Architecture and Data Model]] when you need the exact runtime and
    persistence semantics.
-5. See [[Troubleshooting]] for common setup and runtime problems.
+6. See [[Troubleshooting]] for common setup and runtime problems.
 
 ## Main concepts
 
