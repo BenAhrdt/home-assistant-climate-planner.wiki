@@ -1,80 +1,136 @@
-# Calendar Event Blueprint
+# Calendar event filter and actions
 
-The repository provides a reusable Home Assistant automation blueprint for
-calendar events:
+This blueprint is trigger-based. It watches one or more Home Assistant
+calendar entities, compares each event title with a configurable filter and
+executes separate action sequences when the filter matches and when the
+matching period ends.
 
-[`Blueprint/calendar_event_filter.yaml`](https://github.com/BenAhrdt/home-assistant-climate-planner/blob/main/Blueprint/calendar_event_filter.yaml)
+It is suitable for read-only iCal calendars because it only reads calendar
+events. It does not create, edit or delete appointments.
 
-It monitors one or more Home Assistant `calendar` entities and compares the
-event title (`summary`) with a configurable filter. Separate action sequences
-can be configured for a matching event and for the point at which the matching
-period ends.
+## Requirements
 
-## Install the blueprint
+- Home Assistant 2024.10 or later.
+- One or more calendar entities exposed as `calendar.*` in Home Assistant.
+- The calendar integration must provide the event title (`summary`), start and
+  end values.
+- The filter is applied to the event title. Descriptions and locations are not
+  searched by this blueprint.
 
-### Import into Home Assistant
+## Step-by-step setup
 
-[Import Calendar Event Blueprint](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FBenAhrdt%2Fhome-assistant-climate-planner%2Fmain%2FBlueprint%2Fcalendar_event_filter.yaml)
+### 1. Check the calendar entities
 
-Alternatively, copy the YAML file to:
+Open **Settings → Devices & services → Entities** and confirm that the
+calendar or calendars you want to use are available as `calendar.*` entities.
+The same calendars should also be visible in the Home Assistant calendar
+dashboard.
+
+### 2. Import the blueprint
+
+Use the import button below, then create an automation from the blueprint.
+
+### 3. Configure the calendar and filter
+
+Select one or more calendar entities. Enter the text to search for and choose
+one of the two comparisons:
+
+| Setting | Purpose |
+| --- | --- |
+| Filter text | Text searched in the event title |
+| Contains | Matches titles such as `Familienurlaub` when the filter is `Urlaub` |
+| Exact | Matches only a title equal to the filter text |
+
+Matching is case-insensitive. An empty filter intentionally matches no event.
+
+### 4. Configure the “Matched” branch
+
+Choose whether the automation should use the event **start** or **end** as its
+reference point. Then choose whether it should run before or after that point
+and enter the duration in seconds, minutes, hours or days.
+
+Under **Actions when matched**, configure the actions in the normal Home
+Assistant automation editor.
+
+### 5. Configure the “No longer matched” branch
+
+The second timing section is independent from the first one. It can therefore
+use a different event point and offset.
+
+Under **Actions when no longer matched**, configure the actions that should run
+when the matching period ends.
+
+### 6. Check the first run
+
+Open the automation's **Traces** after a real calendar trigger. The trace shows
+the matched event and the action sequence that was selected.
+
+## Blueprint import link
+
+[![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FBenAhrdt%2Fhome-assistant-climate-planner%2Fblob%2Fmain%2FBlueprint%2Fcalendar_event_filter.yaml)
+
+Alternatively, open **Settings → Automations & scenes → Blueprints → Import
+blueprint** and enter:
 
 ```text
-/config/blueprints/automation/climate_planner/calendar_event_filter.yaml
+https://github.com/BenAhrdt/home-assistant-climate-planner/blob/main/Blueprint/calendar_event_filter.yaml
 ```
 
-Then open **Settings → Automations & scenes → Blueprints** and create an
-automation from **Kalenderereignis mit Textfilter**.
-
-## Configure the blueprint
-
-The blueprint provides the following inputs:
-
-- one or more calendar entities;
-- a filter text;
-- either **Contains** or **Exact** matching;
-- the event point and offset for **Matched**;
-- actions for **Matched**;
-- the event point and offset for **No longer matched**; and
-- actions for **No longer matched**.
-
-Matching is case-insensitive and applies to the event title only. An empty
-filter intentionally matches nothing.
-
-The two timing sections are independent. Each uses the Home Assistant duration
-selector, so the offset can be configured before or after the event point in
-seconds, minutes, hours or days.
+The current title is **Kalenderereignis mit Textfilter** (“Calendar event with
+text filter”).
 
 ## Example: vacation calendar event
 
-For an event whose title contains `Urlaub`:
+For an event whose title contains `Urlaub`, configure:
 
-1. Select the calendar or calendars to monitor.
-2. Enter `Urlaub` as the filter text.
-3. Select **Contains**.
-4. Set **Matched** to **At start**, with an offset of **4 hours before**.
-5. Add an action that turns the desired entity on.
-6. Set **No longer matched** to **At end**, with an offset of **2 days before**.
-7. Add an action that turns the desired entity off.
+| Branch | Event point | Offset | Example action |
+| --- | --- | --- | --- |
+| Matched | Start | 4 hours before | Turn entity `xy` on |
+| No longer matched | End | 2 days before | Turn entity `xy` off |
 
 This turns the entity on four hours before the matching event starts and turns
 it off two days before the scheduled end of that event.
 
-## Important behavior
+The two offsets must fit the event duration. If the “no longer matched” time is
+chronologically earlier than the “matched” time, Home Assistant executes the
+actions in that actual order.
 
-- The blueprint only reads calendar events. It does not create or modify
-  events, so it is suitable for a read-only iCal calendar.
-- **No longer matched** normally means the configured event end (or other
-  configured event point) is reached. Deleting an event early from the
-  external iCal source does not automatically create a normal calendar-end
-  trigger. Detecting deletions requires separate polling and state tracking.
-- If the no-longer-matched offset occurs before the matched offset, the actions
-  run in that actual chronological order. Choose offsets that fit the event's
-  duration.
-- The automation uses `queued` mode so simultaneous calendar events are not
-  discarded while actions are running.
-- Home Assistant refreshes calendars periodically rather than continuously;
-  allow enough time for the calendar integration to see an event before
-  testing its trigger.
+## How it works
+
+1. Home Assistant fires a calendar trigger for the selected calendar entity.
+2. The blueprint reads `trigger.calendar_event.summary`.
+3. It compares the title using the selected exact or contains mode.
+4. The matching branch runs its configured actions when its trigger reacts.
+5. The no-longer-matched branch runs its configured actions when its trigger
+   reacts.
+
+The automation uses `queued` mode so simultaneous calendar events are not
+discarded while an action sequence is running.
+
+## Monitoring and troubleshooting
+
+Open the automation's **Traces** to inspect the trigger and event data. Test
+with a real calendar trigger; manually running the automation does not provide
+`trigger.calendar_event` data.
+
+Home Assistant refreshes calendars periodically rather than continuously. When
+testing, allow enough time for the calendar integration to read the event and
+avoid scheduling a test event only a few minutes in the future.
+
+If an event is deleted early from the external iCal source, that deletion does
+not automatically create a normal calendar-end trigger. Detecting early
+deletions requires separate polling and state tracking.
+
+## Updating an existing blueprint
+
+An existing automation keeps its previous behavior after the blueprint is
+updated. Re-import the blueprint from the link above to receive a newer
+version. Back up local blueprint modifications first, since re-importing
+overwrites the blueprint file.
+
+Updating the Climate Planner integration does not automatically update an
+already imported blueprint; re-import it when a newer repository version
+changes the blueprint.
 
 See the official Home Assistant documentation for [calendar triggers](https://www.home-assistant.io/integrations/calendar),
 [calendar trigger data](https://www.home-assistant.io/docs/automation/trigger-data/)
