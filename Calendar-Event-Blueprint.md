@@ -67,13 +67,13 @@ the matched event and the action sequence that was selected.
 
 ## Blueprint import link
 
-[![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FBenAhrdt%2Fhome-assistant-climate-planner%2Fmain%2FBlueprint%2Fcalendar_event_filter.yaml%3Fversion%3D632ed02)
+[![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2FBenAhrdt%2Fhome-assistant-climate-planner%2Fmain%2FBlueprint%2Fcalendar_event_filter.yaml%3Fversion%3D40dd586)
 
 Alternatively, open **Settings → Automations & scenes → Blueprints → Import
 blueprint** and enter:
 
 ```text
-https://raw.githubusercontent.com/BenAhrdt/home-assistant-climate-planner/main/Blueprint/calendar_event_filter.yaml?version=632ed02
+https://raw.githubusercontent.com/BenAhrdt/home-assistant-climate-planner/main/Blueprint/calendar_event_filter.yaml?version=40dd586
 ```
 
 The current title is **Kalenderereignis mit Textfilter** (“Calendar event with
