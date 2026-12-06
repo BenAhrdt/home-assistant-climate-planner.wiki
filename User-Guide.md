@@ -14,6 +14,10 @@ Only **Open details** opens the week view. The rest of a heating-plan card is
 not a navigation target, so play/pause, duplicate, edit and delete buttons can
 be used without accidentally opening the details view.
 
+Each heating-plan card shows the next effective transition under **Next
+change**. The mode that will apply at that time appears directly below the
+timestamp without a second label.
+
 ## Create a mode
 
 Choose **Add mode** and provide:
